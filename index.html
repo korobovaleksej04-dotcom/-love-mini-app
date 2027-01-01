@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16030b">
+
+<title>Для тебя ❤️</title>
+
+<meta property="og:title" content="Для тебя ❤️">
+<meta property="og:description" content="Открытка, созданная с любовью 🌹">
+<meta property="og:image" content="rose.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at center, #541126, #190711 65%, #080308);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    position: relative;
+    animation: appear 2s ease both;
+}
+
+.top {
+    color: #ffb6c8;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 170, 190, .35);
+    box-shadow:
+        0 0 30px rgba(255, 20, 75, .2),
+        0 0 90px rgba(255, 20, 75, .12);
+    animation: glow 4s infinite alternate;
+}
+
+.photo-frame img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    animation: zoom 12s ease-in-out infinite alternate;
+}
+
+.photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(30, 0, 12, .4),
+        transparent 35%,
+        transparent 80%,
+        rgba(30, 0, 12, .15)
+    );
+    pointer-events: none;
+}
+
+h1 {
+    margin-top: 28px;
+    font-size: clamp(35px, 9vw, 48px);
+    font-weight: normal;
+    color: #ffe0e8;
+    text-shadow:
+        0 0 12px #ff315d,
+        0 0 35px rgba(255, 20, 70, .7);
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #eeb5c4;
+    letter-spacing: 1px;
+}
+
+.line {
+    width: 75px;
+    height: 1px;
+    background: #d65b7b;
+    margin: 25px auto;
+    box-shadow: 0 0 10px #ff315d;
+}
+
+.heart {
+    font-size: 26px;
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+}
+
+.footer {
+    color: #b97c91;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    z-index: 5;
+    color: #ff5276;
+    pointer-events: none;
+    text-shadow: 0 0 12px #ff174d;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .9; }
+    100% {
+        transform: translateY(110vh) rotate(650deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 25px rgba(255,20,75,.15);
+    }
+    to {
+        box-shadow: 0 0 55px rgba(255,20,75,.4);
+    }
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="top">A special gift for you</div>
+
+    <div class="photo-frame">
+        <img src="rose.png" alt="Прекрасная красная роза">
+    </div>
+
+    <h1>Для тебя ❤️</h1>
+
+    <div class="line"></div>
+
+    <div class="subtitle">
+        Пусть эта роза напоминает тебе,<br>
+        насколько ты особенна.
+    </div>
+
+    <div class="heart">❤️</div>
+
+    <div class="footer">
+        С ЛЮБОВЬЮ 🌹
+    </div>
+
+</div>
+
+<script>
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.textContent = Math.random() > .5 ? "♥" : "✿";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (10 + Math.random() * 15) + "px";
+    p.style.animationDuration = (7 + Math.random() * 9) + "s";
+    p.style.animationDelay = (-Math.random() * 15) + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
