@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at center, #35101c 0%, #160711 55%, #080309 100%);
+    font-family: Georgia, serif;
+}
+
+.scene {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+h1 {
+    color: #ffe1e7;
+    font-size: clamp(25px, 6vw, 40px);
+    font-weight: normal;
+    text-shadow: 0 0 20px #ff315d;
+    margin-bottom: 15px;
+    animation: appear 3s ease both;
+}
+
+.rose {
+    width: min(90vw, 390px);
+    height: 510px;
+    overflow: visible;
+    animation: sway 5s ease-in-out infinite;
+    transform-origin: 50% 85%;
+    filter: drop-shadow(0 15px 25px #0009);
+}
+
+.stem {
+    stroke: url(#stemGradient);
+    stroke-width: 7;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.leaf {
+    fill: url(#leafGradient);
+    stroke: #244b2c;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: leafMove 4s ease-in-out infinite alternate;
+}
+
+.leaf-vein {
+    fill: none;
+    stroke: #92a85a;
+    stroke-width: 1.2;
+    opacity: .7;
+}
+
+.petal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: openPetal 5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.p1 { animation-delay: .2s; }
+.p2 { animation-delay: .5s; }
+.p3 { animation-delay: .8s; }
+.p4 { animation-delay: 1.1s; }
+.p5 { animation-delay: 1.4s; }
+
+@keyframes openPetal {
+    0% {
+        opacity: .1;
+        transform: scale(.15) rotate(-25deg);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.12) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes leafMove {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(5deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+    color: #f9d6df;
+    font-size: clamp(17px, 4vw, 22px);
+    text-align: center;
+    margin-top: 5px;
+    text-shadow: 0 0 15px #e72b59;
+    animation: appear 4s ease both;
+}
+
+.petal-fall {
+    position: absolute;
+    top: -30px;
+    color: #c91d43;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: .75;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(110vh) rotate(500deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+<h1>Для тебя ❤️</h1>
+
+<svg class="rose" viewBox="0 0 400 520"
+     xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+    <radialGradient id="petalRed" cx="35%" cy="25%" r="80%">
+        <stop offset="0%" stop-color="#ff7183"/>
+        <stop offset="35%" stop-color="#d91e42"/>
+        <stop offset="75%" stop-color="#850d2c"/>
+        <stop offset="100%" stop-color="#400817"/>
+    </radialGradient>
+
+    <linearGradient id="petalLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff9aa6"/>
+        <stop offset="40%" stop-color="#e52b50"/>
+        <stop offset="100%" stop-color="#65091f"/>
+    </linearGradient>
+
+    <radialGradient id="centerRed">
+        <stop offset="0%" stop-color="#4a0618"/>
+        <stop offset="45%" stop-color="#9d0b2b"/>
+        <stop offset="100%" stop-color="#ed3657"/>
+    </radialGradient>
+
+    <linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#173d20"/>
+        <stop offset="50%" stop-color="#648b43"/>
+        <stop offset="100%" stop-color="#193a20"/>
+    </linearGradient>
+
+    <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#83a85b"/>
+        <stop offset="45%" stop-color="#315f34"/>
+        <stop offset="100%" stop-color="#102c1b"/>
+    </linearGradient>
+
+    <filter id="soft">
+        <feGaussianBlur stdDeviation="3"/>
+    </filter>
+</defs>
+
+<!-- Стебель -->
+<path class="stem"
+      d="M200 225 C205 310 184 390 201 490"/>
+
+<!-- Листья -->
+<g>
+    <path class="leaf"
+          d="M195 355 C145 290 80 310 100 350
+             C125 390 170 375 195 355Z"/>
+    <path class="leaf-vein"
+          d="M195 355 Q145 340 105 345"/>
+
+    <path class="leaf"
+          d="M200 410 C240 350 315 355 300 395
+             C280 435 235 420 200 410Z"/>
+    <path class="leaf-vein"
+          d="M200 410 Q250 390 296 390"/>
+</g>
+
+<!-- Чашелистики -->
+<g fill="#28502b">
+    <path d="M200 230 Q140 185 155 245 Q180 245 200 230Z"/>
+    <path d="M200 230 Q260 180 250 245 Q225 250 200 230Z"/>
+    <path d="M200 230 Q190 160 205 195 Q220 210 200 230Z"/>
+</g>
+
+<!-- Тень под бутоном -->
+<ellipse cx="200" cy="225" rx="65" ry="22"
+         fill="#17030b" opacity=".55" filter="url(#soft)"/>
+
+<!-- Наружные лепестки -->
+<g class="petal p1">
+    <path d="M200 230
+      C105 240 80 155 120 90
+      C140 45 185 58 200 100
+      C225 45 275 55 295 105
+      C330 185 275 235 200 230Z"
+      fill="url(#petalRed)"/>
+</g>
+
+<!-- Боковой лепесток слева -->
+<g class="petal p2">
+    <path d="M200 225
+      C130 245 85 200 115 135
+      C135 105 165 120 185 160
+      C175 185 190 205 200 225Z"
+      fill="url(#petalLight)"/>
+</g>
+
+<!-- Боковой лепесток справа -->
+<g class="petal p3">
+    <path d="M200 225
+      C270 245 320 195 285 130
+      C265 100 235 120 215 160
+      C225 185 210 205 200 225Z"
+      fill="url(#petalRed)"/>
+</g>
+
+<!-- Внутренние лепестки -->
+<g class="petal p4">
+    <path d="M200 220
+      C145 205 150 145 180 120
+      C205 95 240 120 245 155
+      C250 190 225 210 200 220Z"
+      fill="url(#petalLight)"/>
+</g>
+
+<!-- Сердцевина розы -->
+<g class="petal p5">
+    <path d="M200 205
+      C165 195 170 160 190 145
+      C215 130 235 155 225 180
+      C220 195 210 202 200 205Z"
+      fill="url(#centerRed)"/>
+
+    <path d="M195 185
+      C185 170 200 150 214 158
+      C228 167 215 185 205 188
+      C220 170 203 165 198 178Z"
+      fill="#510819"/>
+</g>
+
+<!-- Световые блики -->
+<g fill="none" stroke="#ffb0ba" opacity=".45"
+   stroke-width="2">
+    <path d="M130 105 Q150 75 174 95"/>
+    <path d="M250 85 Q280 95 286 125"/>
+    <path d="M165 135 Q180 118 190 130"/>
+</g>
+
+</svg>
+
+<div class="message">
+    Пусть эта роза напоминает тебе,<br>
+    насколько ты особенна ❤️
+    <br><br>
+    С любовью 🌹
+</div>
+
+</div>
+
+<script>
+for (let i = 0; i < 17; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal-fall";
+    petal.textContent = "✿";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.animationDuration = (7 + Math.random() * 9) + "s";
+    petal.style.animationDelay = (Math.random() * 10) + "s";
+    document.body.appendChild(petal);
+}
+</script>
+</body>
+</html>
